@@ -7,6 +7,8 @@
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
     <title>Vikri &amp; Fatma — Undangan Pernikahan</title>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/webp" href="./assets/gold-wax-seal-vf.webp" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="js/weddingData.js?v=20261229"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2369,7 +2371,7 @@
             showToast("Ucapan berhasil dihapus");
             return;
           }
-          fetch("/api/wishes/" + encodeURIComponent(w.id), {
+          fetch("api/wishes.php?id=" + encodeURIComponent(w.id), {
             method: "DELETE",
             headers: {
               "Content-Type": "application/json",
@@ -2507,7 +2509,7 @@
             renderWishes(loc.length ? loc : SEED, false);
             return;
           }
-          fetch("/api/wishes")
+          fetch("api/wishes.php")
             .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
             .then(function (d) {
               if (d && Array.isArray(d.wishes)) {
@@ -2566,7 +2568,7 @@
               if (subBtn) subBtn.disabled = false;
               return;
             }
-            fetch("/api/wishes", {
+            fetch("api/wishes.php", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ name: nm, message: ms, attendance: att }),
