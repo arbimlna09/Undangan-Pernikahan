@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <title>Fatma &amp; Vikri — Undangan Pernikahan</title>
+    <title>Vikri &amp; Fatma — Undangan Pernikahan</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="js/weddingData.js?v=20261229"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -358,7 +358,7 @@
               lang="ar"
               class="cover-arabic-line gold-foil-text select-none"
             >
-              ستى فطم فاطمة
+              فكرى اولياء انواري
             </p>
             <span class="cover-amp gold-foil-static select-none" aria-hidden="true">&amp;</span>
             <p
@@ -366,7 +366,7 @@
               lang="ar"
               class="cover-arabic-line gold-foil-text select-none"
             >
-              فكرى اولياء انواري
+              ستى فطم فاطمة
             </p>
           </div>
 
@@ -415,7 +415,7 @@
       <!-- =========================================================
          MAIN SCROLLABLE INVITATION
          ========================================================= -->
-      <main id="main-content" class="relative overflow-x-hidden">
+      <main id="main-content" class="relative overflow-x-clip">
         <!-- =======================================================
            SCENE 1: BERANDA & MEMPELAI (KARTU BILINGUAL ARAB–LATIN)
            ======================================================= -->
@@ -482,18 +482,19 @@
               lang="ar"
               class="mt-4 font-naskh text-[clamp(13px,3.6vw,15px)] leading-[1.7] text-[#3E3529]"
             >
-              عائلة السيد محمد دزاني عبد الرحمن والسيد ديدي سادلي
+              عائلة السيد ديدي ساديلي والسيد دزاني عبد الرحمن
               <br />
-              يتشرفان بدعوتكم لحضور حفل زفاف
+              يتشرفان بدعوتكم لحضور حفل الزفاف
             </p>
 
-            <!-- 4. Arabic Couple Names + Interlocking Gold Rings (matching يوسف 💍 حنين) -->
+            <!-- 4. Arabic Couple Names + Interlocking Gold Rings (RTL: groom on right/first, bride on left/second) -->
             <div
               id="hero-ar-pair"
+              dir="rtl"
               class="mt-4 w-full flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2"
             >
-              <span id="hero-bride-ar" dir="rtl" lang="ar" class="beranda-ar-name font-bold">
-                ستى فطم فاطمة
+              <span id="hero-groom-ar" dir="rtl" lang="ar" class="beranda-ar-name font-bold">
+                فكرى اولياء انواري
               </span>
               <svg viewBox="0 0 60 40" class="beranda-rings" aria-hidden="true">
                 <circle cx="22" cy="24" r="10.5" fill="none" stroke="#8C7348" stroke-width="2" />
@@ -501,8 +502,8 @@
                 <path d="M22 13 L19 7 L25 7 Z" fill="none" stroke="#8C7348" stroke-width="1.3" />
                 <circle cx="22" cy="5.5" r="1.4" fill="#8C7348" />
               </svg>
-              <span id="hero-groom-ar" dir="rtl" lang="ar" class="beranda-ar-name font-bold">
-                فكرى اولياء انواري
+              <span id="hero-bride-ar" dir="rtl" lang="ar" class="beranda-ar-name font-bold">
+                ستى فطم فاطمة
               </span>
             </div>
 
@@ -532,18 +533,14 @@
 
             <!-- 7. Indonesian Family Invitation -->
             <p class="font-display italic text-[clamp(13px,3.6vw,15.5px)] leading-[1.58] text-[#463E33] max-w-[330px]">
-              Bpk. Muhammad Dzani Abdurohman &amp; Ibu Titin Sumarni
-              <br />
-              serta Bpk. Dede Sadeli &amp; Ibu Ai Nurlaela
-              <br />
-              mengundang Bapak/Ibu/Saudara/i beserta keluarga untuk menghadiri pernikahan putra-putri kami:
+              Keluarga Bapak Dede Sadeli dan Bapak Dzani Abdurohman mengundang Bapak/Ibu/Saudara/i beserta keluarga untuk menghadiri pernikahan putra-putri kami:
             </p>
 
-            <!-- 8. Script Latin Couple Names (matching Yousef & Haneen) -->
+            <!-- 8. Script Latin Couple Names -->
             <h1 id="hero-latin-names" class="beranda-script-names mt-4">
-              Siti Fatma Fatimah
-              <span class="block text-[0.72em] text-[#7A633C] -my-1">&amp;</span>
               Vikri Aulia Anwari
+              <span class="block text-[0.72em] text-[#7A633C] -my-1">&amp;</span>
+              Siti Fatma Fatimah
             </h1>
 
             <!-- 9. Guest Greeting Pill -->
@@ -581,7 +578,7 @@
            ======================================================= -->
         <section
           id="events"
-          class="relative pt-8 pb-10 px-6 text-center text-pearl overflow-hidden bg-transparent"
+          class="relative pt-[clamp(24px,4dvh,40px)] pb-[clamp(44px,7dvh,68px)] px-[clamp(24px,7vw,36px)] text-center text-pearl overflow-x-clip overflow-y-visible bg-transparent"
         >
           <!-- Ornamen bunga emas transparan kanan atas (gentle sway 7s, z-index di bawah teks z-10) -->
           <img
@@ -593,15 +590,19 @@
           />
 
           <div class="relative z-10 flex flex-col items-center">
-            <!-- Save the Date lockup (padded so swashes never clip or collide) -->
-            <div data-parallax="-0.11" class="reveal-on-scroll flex flex-col items-center">
-              <span class="font-script text-[clamp(50px,14.5vw,64px)] gold-foil-text">Save</span>
-              <span class="font-display text-xs tracking-[0.44em] uppercase text-gold-light/90 -my-2">THE</span>
-              <span class="font-script text-[clamp(50px,14.5vw,64px)] gold-foil-text">Date</span>
+            <!-- Save the Date lockup (balanced framing, safe margin from right floral, zero clipping) -->
+            <div data-parallax="-0.04" class="reveal-on-scroll flex flex-col items-center w-full max-w-[300px] mx-auto px-3">
+              <span class="font-script text-[clamp(50px,14.5vw,64px)] gold-foil-text !py-[0.14em] !px-4 !leading-[1.12]">Save</span>
+              <div class="flex items-center justify-center gap-3 -mt-3 -mb-1 relative z-10 w-full max-w-[230px]">
+                <span class="w-[clamp(26px,8vw,42px)] h-[1px] shrink-0 bg-gradient-to-r from-transparent to-gold-mid/80" aria-hidden="true"></span>
+                <span class="font-display italic text-[clamp(17px,4.5vw,21px)] tracking-[0.06em] lowercase text-gold-light/95 leading-none">the</span>
+                <span class="w-[clamp(26px,8vw,42px)] h-[1px] shrink-0 bg-gradient-to-l from-transparent to-gold-mid/80" aria-hidden="true"></span>
+              </div>
+              <span class="font-script text-[clamp(50px,14.5vw,64px)] gold-foil-text !py-[0.14em] !px-4 !leading-[1.12]">Date</span>
             </div>
 
             <!-- Gold interlocking wedding rings -->
-            <svg viewBox="0 0 60 40" data-parallax="-0.07" class="reveal-on-scroll w-16 h-11 mt-3" aria-hidden="true">
+            <svg viewBox="0 0 60 40" data-parallax="-0.025" class="reveal-on-scroll w-16 h-11 mt-4 mb-1" aria-hidden="true">
               <use href="#svg-rings" />
             </svg>
 
@@ -629,10 +630,10 @@
               </div>
               <div class="px-2 flex flex-col items-center justify-center">
                 <p dir="rtl" lang="ar" class="font-naskh text-lg text-gold-light">استقبال</p>
-                <p class="font-display text-sm uppercase tracking-[0.18em] text-pearl font-medium mt-0.5">Resepsi</p>
+                <p class="font-display text-sm uppercase tracking-[0.18em] text-pearl font-medium mt-0.5">Munduh Mantu</p>
                 <p class="mt-1.5 font-display text-xs font-semibold text-gold-light tracking-wide">Minggu, 17 Jan 2027</p>
                 <p class="mt-0.5 font-mono text-[11px] text-gold-mid">09.00 WIB – s.d. Selesai</p>
-                <p class="font-body text-[10px] text-ink-muted mt-1">Pasirhalang, Sukaraja</p>
+                <p class="font-body text-[10px] text-ink-muted mt-1">Pasirhalang, Cisero, Sukaraja</p>
               </div>
             </div>
 
@@ -667,7 +668,7 @@
                 <span>Simpan (.ics)</span>
               </button>
               <a
-                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Resepsi+Pernikahan+Fatma+%26+Vikri&amp;dates=20270117T020000Z/20270117T050000Z&amp;details=Resepsi+Pernikahan+Fatma+%26+Vikri+(Minggu,+17+Januari+2027+pukul+09.00+WIB+-+s.d.+selesai)+di+3XPH%2BPX5,+Pasirhalang,+Kec.+Sukaraja,+Kabupaten+Sukabumi,+Jawa+Barat+43192.+Akad+Nikah:+Minggu,+3+Januari+2027+pukul+09.00+WIB+-+s.d.+selesai+di+Ponpes+Al-Isti%27anah+(3XHJ%2BF9C).&amp;location=3XPH%2BPX5,+Pasirhalang,+Kec.+Sukaraja,+Kabupaten+Sukabumi,+Jawa+Barat+43192"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Munduh+Mantu+Vikri+%26+Fatma&amp;dates=20270117T020000Z/20270117T050000Z&amp;details=Munduh+Mantu+Vikri+%26+Fatma+(Minggu,+17+Januari+2027+pukul+09.00+WIB+-+s.d.+selesai)+di+3XPH%2BPX5,+Pasirhalang,+Kec.+Sukaraja,+Kabupaten+Sukabumi,+Jawa+Barat+43192.+Akad+Nikah:+Minggu,+3+Januari+2027+pukul+09.00+WIB+-+s.d.+selesai+di+Ponpes+Al-Isti%27anah+(3XHJ%2BF9C).&amp;location=3XPH%2BPX5,+Pasirhalang,+Kec.+Sukaraja,+Kabupaten+Sukabumi,+Jawa+Barat+43192"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 rounded-full border border-gold-mid/45 text-gold-light font-body text-xs tracking-wider uppercase hover:bg-gold-mid/10 active:scale-95 transition-all"
@@ -701,7 +702,7 @@
                   viewBox="0 0 400 400"
                   class="w-full h-full block select-none"
                   role="img"
-                  aria-label="Denah peta sederhana menuju Ponpes Al-Isti'anah dan lokasi Resepsi Pasirhalang, Sukaraja, Sukabumi"
+                  aria-label="Denah peta sederhana menuju Ponpes Al-Isti'anah dan lokasi Munduh Mantu Pasirhalang, Sukaraja, Sukabumi"
                 >
                   <!-- Pure White Canvas -->
                   <rect width="400" height="400" fill="#FFFFFF" />
@@ -746,7 +747,7 @@
                     href="https://www.google.com/maps/search/?api=1&amp;query=3XPH%2BPX5%2C+Pasirhalang%2C+Kec.+Sukaraja%2C+Kabupaten+Sukabumi%2C+Jawa+Barat+43192"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Buka Google Maps Lokasi Resepsi Pasirhalang"
+                    aria-label="Buka Google Maps Lokasi Munduh Mantu Pasirhalang"
                   >
                     <g transform="translate(235,112)" class="cursor-pointer">
                       <!-- Radar pulse & anchor dot -->
@@ -764,8 +765,8 @@
                         <circle cx="0" cy="-28" r="4.5" fill="#FFFFFF" />
                       </g>
                       <!-- Clean Venue Pill Label -->
-                      <rect x="-54" y="-58" width="108" height="17" rx="8.5" fill="#FFFFFF" stroke="#D92D20" stroke-width="1" />
-                      <text x="0" y="-47" text-anchor="middle" fill="#B91C1C" font-family="Montserrat, sans-serif" font-size="6.4" font-weight="700">RESEPSI • 17 JAN 2027</text>
+                      <rect x="-64" y="-58" width="128" height="17" rx="8.5" fill="#FFFFFF" stroke="#D92D20" stroke-width="1" />
+                      <text x="0" y="-47" text-anchor="middle" fill="#B91C1C" font-family="Montserrat, sans-serif" font-size="6.2" font-weight="700">MUNDUH MANTU • 17 JAN 2027</text>
                     </g>
                   </a>
 
@@ -846,10 +847,10 @@
                   <img
                     id="img-qr-lokasi"
                     src="assets/qr-lokasi-sukabumi.webp"
-                    alt="QR Code Google Maps Lokasi Resepsi Pasirhalang Sukaraja Sukabumi"
+                    alt="QR Code Google Maps Lokasi Munduh Mantu Pasirhalang Sukaraja Sukabumi"
                     class="w-full h-auto block rounded-sm"
                   />
-                  <p class="mt-0.5 text-[6.5px] font-body font-semibold text-[#111827] uppercase tracking-wider text-center">QR Resepsi</p>
+                  <p class="mt-0.5 text-[6.5px] font-body font-semibold text-[#111827] uppercase tracking-wider text-center">QR Munduh Mantu</p>
                 </div>
               </div>
               <div class="px-3 py-1.5 bg-[#0E0D0B]/95 border-t border-gold-mid/25 flex items-center justify-between text-[9.5px] font-body text-ink-muted">
@@ -892,10 +893,10 @@
 
               <article class="reveal-on-scroll rounded-2xl bg-charcoal/75 backdrop-blur-md border border-gold-mid/45 px-4 py-3 text-left flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                  <p class="font-display text-xs uppercase tracking-[0.16em] text-gold-light">Resepsi • Minggu, 17 Jan 2027</p>
-                  <h3 class="font-display text-lg font-semibold text-pearl leading-snug">Pasirhalang, Sukaraja</h3>
+                  <p class="font-display text-xs uppercase tracking-[0.16em] text-gold-light">Munduh Mantu • Minggu, 17 Jan 2027</p>
+                  <h3 class="font-display text-lg font-semibold text-pearl leading-snug">Pasirhalang, Cisero, Sukaraja</h3>
                   <p class="font-body text-[11px] text-ink-muted leading-relaxed">
-                    3XPH+PX5, Pasirhalang, Kec. Sukaraja, Kabupaten Sukabumi, Jawa Barat 43192
+                    3XPH+PX5, Pasirhalang, Cisero, Kec. Sukaraja, Kabupaten Sukabumi, Jawa Barat 43192
                   </p>
                 </div>
                 <div class="flex flex-col gap-1.5 shrink-0">
@@ -910,8 +911,8 @@
                   </a>
                   <button
                     type="button"
-                    data-copy-text="3XPH+PX5, Pasirhalang, Kec. Sukaraja, Kabupaten Sukabumi, Jawa Barat 43192"
-                    data-copy-label="Alamat Resepsi"
+                    data-copy-text="3XPH+PX5, Pasirhalang, Cisero, Kec. Sukaraja, Kabupaten Sukabumi, Jawa Barat 43192"
+                    data-copy-label="Alamat Munduh Mantu"
                     class="inline-flex items-center justify-center gap-1 min-h-[34px] px-3 rounded-full border border-gold-mid/45 text-gold-light font-body text-[10px] font-medium active:scale-95 transition-transform"
                   >
                     <span class="material-symbols-outlined text-xs" aria-hidden="true">content_copy</span>
@@ -930,8 +931,8 @@
           id="quote"
           class="relative pt-36 pb-28 px-7 text-center text-obsidian"
         >
-          <!-- Clipped 76px below top & 15px above bottom so scaled parallax white paper NEVER reaches section edges -->
-          <div class="absolute inset-x-0 top-[76px] bottom-[15px] overflow-hidden pointer-events-none z-0" aria-hidden="true">
+          <!-- Clipped & top-masked so scaled parallax white paper blends seamlessly into dark marble above -->
+          <div class="quote-pearl-wrap absolute inset-x-0 top-[64px] bottom-[8px] overflow-hidden pointer-events-none z-0" aria-hidden="true">
             <img
               id="img-pearl-quote"
               src="assets/noir-pearl-paper.webp"
@@ -982,21 +983,21 @@
           <!-- Realistic 3D Metallic Gold Wax Seal bottom-left matching 00:50-00:58 -->
           <img
             id="img-wax-seal"
-            src="assets/gold-wax-seal-fv.webp"
-            alt="Segel lilin emas FV"
+            src="assets/gold-wax-seal-vf.webp"
+            alt="Segel lilin emas VF"
             data-parallax="-0.2"
             data-parallax-rot="14"
             class="reveal-on-scroll relative z-20 -ml-2 mt-8 mb-6 w-24 h-24 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.28)] select-none"
           />
 
-          <!-- Seamless dark curve into #gallery (zero colour seam) -->
+          <!-- Seamless dark curve into #gallery (zero flat chord, smooth parabolic arc) -->
           <svg
-            viewBox="0 0 430 58"
+            viewBox="0 0 430 64"
             preserveAspectRatio="none"
-            class="curve-divider-bottom z-10 h-14"
+            class="curve-divider-bottom z-10 h-16"
             aria-hidden="true"
           >
-            <path d="M0,22 Q215,66 430,14 L430,58 L0,58 Z" fill="#0B0B0A" />
+            <path d="M0,18 Q215,58 430,18 L430,64 L0,64 Z" fill="#0B0B0A" />
           </svg>
         </section>
 
@@ -1091,26 +1092,12 @@
 
             <div class="mt-6 grid grid-cols-1 gap-4 w-full">
               <div data-parallax="-0.05" class="rounded-2xl bg-gradient-to-br from-[#23211D] to-[#12110F] border border-gold-mid/40 p-5 shadow-xl flex flex-col items-center gap-1.5">
-                <span class="font-display text-xs uppercase tracking-[0.26em] text-gold-mid font-semibold">Bank BCA</span>
-                <p class="font-mono text-lg font-medium text-gold-light tracking-[0.14em]">4371920881</p>
-                <p class="font-body text-[11px] text-ink-muted mb-2">a.n. Siti Fatma Fatimah</p>
-                <button
-                  type="button"
-                  data-copy-rek="4371920881"
-                  class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 rounded-full bg-gold-mid/15 border border-gold-mid/55 text-gold-light font-body text-[11px] font-medium tracking-wider uppercase hover:bg-gold-mid/25 active:scale-95 transition-all"
-                >
-                  <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
-                  <span>Salin Nomor Rekening</span>
-                </button>
-              </div>
-
-              <div class="rounded-2xl bg-gradient-to-br from-[#23211D] to-[#12110F] border border-gold-mid/40 p-5 shadow-xl flex flex-col items-center gap-1.5">
-                <span class="font-display text-xs uppercase tracking-[0.26em] text-gold-mid font-semibold">Bank Mandiri</span>
-                <p class="font-mono text-lg font-medium text-gold-light tracking-[0.14em]">1300024918274</p>
+                <span class="font-display text-xs uppercase tracking-[0.26em] text-gold-mid font-semibold">SeaBank</span>
+                <p class="font-mono text-lg font-medium text-gold-light tracking-[0.14em]">901620369517</p>
                 <p class="font-body text-[11px] text-ink-muted mb-2">a.n. Vikri Aulia Anwari</p>
                 <button
                   type="button"
-                  data-copy-rek="1300024918274"
+                  data-copy-rek="901620369517"
                   class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 rounded-full bg-gold-mid/15 border border-gold-mid/55 text-gold-light font-body text-[11px] font-medium tracking-wider uppercase hover:bg-gold-mid/25 active:scale-95 transition-all"
                 >
                   <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
@@ -1209,7 +1196,7 @@
           سف
         </p>
         <p class="font-display text-lg tracking-[0.26em] uppercase text-gold-light">
-          Fatma &amp; Vikri
+          Vikri &amp; Fatma
         </p>
         <p class="mt-1 font-body text-[11px] text-ink-muted mb-5">
           Wassalamu’alaikum Wr. Wb.
@@ -2171,25 +2158,25 @@
             var ics = [
               "BEGIN:VCALENDAR",
               "VERSION:2.0",
-              "PRODID:-//Fatma & Vikri//Wedding Invitation//ID",
+              "PRODID:-//Vikri & Fatma//Wedding Invitation//ID",
               "CALSCALE:GREGORIAN",
               "BEGIN:VEVENT",
-              "UID:fatma-vikri-akad-20270103@undangan",
+              "UID:vikri-fatma-akad-20270103@undangan",
               "DTSTAMP:20261229T040000Z",
               "DTSTART:20270103T020000Z",
               "DTEND:20270103T050000Z",
-              "SUMMARY:Akad Nikah Fatma & Vikri",
+              "SUMMARY:Akad Nikah Vikri & Fatma",
               "LOCATION:Ponpes Al-Isti'anah (3XHJ+F9C), Pasirhalang, Kec. Sukaraja, Kabupaten Sukabumi",
               "DESCRIPTION:Akad Nikah (Minggu, 3 Januari 2027 pukul 09.00 WIB - s.d. selesai) di Ponpes Al-Isti'anah (3XHJ+F9C), Kp. Pangkalan Selawangi, Jl. Tugu, Pasirhalang, Kec. Sukaraja, Kabupaten Sukabumi, Jawa Barat 43192.",
               "END:VEVENT",
               "BEGIN:VEVENT",
-              "UID:fatma-vikri-resepsi-20270117@undangan",
+              "UID:vikri-fatma-resepsi-20270117@undangan",
               "DTSTAMP:20261229T040000Z",
               "DTSTART:20270117T020000Z",
               "DTEND:20270117T050000Z",
-              "SUMMARY:Resepsi Pernikahan Fatma & Vikri",
+              "SUMMARY:Munduh Mantu Vikri & Fatma",
               "LOCATION:3XPH+PX5, Pasirhalang, Kec. Sukaraja, Kabupaten Sukabumi, Jawa Barat 43192",
-              "DESCRIPTION:Resepsi Pernikahan (Minggu, 17 Januari 2027 pukul 09.00 WIB - s.d. selesai) di 3XPH+PX5, Pasirhalang, Kec. Sukaraja, Kabupaten Sukabumi, Jawa Barat 43192.",
+              "DESCRIPTION:Munduh Mantu (Minggu, 17 Januari 2027 pukul 09.00 WIB - s.d. selesai) di 3XPH+PX5, Pasirhalang, Kec. Sukaraja, Kabupaten Sukabumi, Jawa Barat 43192.",
               "END:VEVENT",
               "END:VCALENDAR",
             ].join("\r\n");
@@ -2197,7 +2184,7 @@
             var url = URL.createObjectURL(blob);
             var a = document.createElement("a");
             a.href = url;
-            a.download = "Pernikahan-Fatma-Vikri.ics";
+            a.download = "Pernikahan-Vikri-Fatma.ics";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -2318,12 +2305,7 @@
         var WISHES_KEY = "fatma_vikri_wishes_v1";
         var LIKES_KEY = "fatma_vikri_wish_likes_v1";
         var LABELS = { hadir: "Hadir", ragu: "Menyesuaikan", tidak_hadir: "Berhalangan" };
-        var SEED = [{
-          id: "seed-1",
-          name: "Dr. Hendra Wijaya",
-          message: "Barakallahu lakuma wa baraka ‘alaikuma. Semoga menjadi keluarga sakinah, mawaddah, warahmah.",
-          attendance: "hadir",
-        }];
+        var SEED = [];
 
         var form = document.getElementById("wishes-form");
         var listEl = document.getElementById("wishes-list");
@@ -2409,7 +2391,10 @@
           if (!filtered.length) {
             var p = document.createElement("p");
             p.className = "text-center font-body text-xs text-ink-muted py-6";
-            p.textContent = "Belum ada ucapan pada kategori ini.";
+            p.textContent =
+              activeFilter === "all"
+                ? "Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu!"
+                : "Belum ada ucapan pada kategori ini.";
             listEl.appendChild(p);
             return;
           }
