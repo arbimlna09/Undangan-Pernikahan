@@ -423,8 +423,8 @@
           id="hero"
           class="beranda-section scroll-mt-4 relative w-full overflow-hidden flex flex-col items-center justify-center text-center"
         >
-          <!-- Textured pearl/ivory paper background (clipped 15px above bottom dark wave so zero white subpixel leaks) -->
-          <div class="absolute inset-x-0 top-0 bottom-[15px] overflow-hidden pointer-events-none z-0" aria-hidden="true">
+          <!-- Textured pearl/ivory paper background (clipped 8px above bottom so full parabolic curve stays smooth) -->
+          <div class="absolute inset-x-0 top-0 bottom-[8px] overflow-hidden pointer-events-none z-0" aria-hidden="true">
             <img
               id="img-pearl-beranda"
               src="assets/noir-pearl-paper.webp"
@@ -467,16 +467,7 @@
               بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
             </p>
 
-            <!-- 2. Short QS. Ar-Rum: 21 Arabic -->
-            <p
-              dir="rtl"
-              lang="ar"
-              class="mt-2 font-naskh text-[clamp(12px,3.3vw,14px)] leading-[1.9] text-[#554A3A] max-w-[320px]"
-            >
-              وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ
-            </p>
-
-            <!-- 3. Arabic Family Invitation -->
+            <!-- 2. Arabic Family Invitation -->
             <p
               dir="rtl"
               lang="ar"
@@ -562,14 +553,14 @@
             </a>
           </div>
 
-          <!-- Seamless upward dark curve into #events (fades cleanly into global marble) -->
+          <!-- Seamless upward dark curve into #events (smooth parabolic arc, zero flat chord on mobile) -->
           <svg
-            viewBox="0 0 430 74"
+            viewBox="0 0 430 64"
             preserveAspectRatio="none"
-            class="curve-divider-bottom z-[5]"
+            class="curve-divider-bottom z-[5] h-16"
             aria-hidden="true"
           >
-            <path d="M0,16 Q215,92 430,24 L430,74 L0,74 Z" fill="#0B0B0A" />
+            <path d="M0,18 Q215,58 430,18 L430,64 L0,64 Z" fill="#0B0B0A" />
           </svg>
         </section>
 
@@ -2304,6 +2295,8 @@
         // =======================================================
         var WISHES_KEY = "fatma_vikri_wishes_v1";
         var LIKES_KEY = "fatma_vikri_wish_likes_v1";
+        var OWN_WISHES_KEY = "fatma_vikri_own_wishes_v1";
+        var DELETE_WINDOW_MS = 5 * 60 * 1000;
         var LABELS = { hadir: "Hadir", ragu: "Menyesuaikan", tidak_hadir: "Berhalangan" };
         var SEED = [];
 
@@ -2326,12 +2319,94 @@
           try { localStorage.setItem(k, JSON.stringify(v)); } catch (_e) {}
         }
         var likesMap = readJson(LIKES_KEY, {});
+        var ownWishesMap = readJson(OWN_WISHES_KEY, {});
+
+        function pruneExpiredOwnWishes() {
+          var now = Date.now();
+          var changed = false;
+          Object.keys(ownWishesMap).forEach(function (key) {
+            var entry = ownWishesMap[key];
+            if (!entry || !entry.expiresAt || entry.expiresAt <= now) {
+              delete ownWishesMap[key];
+              changed = true;
+            }
+          });
+          if (changed) writeJson(OWN_WISHES_KEY, ownWishesMap);
+        }
+        pruneExpiredOwnWishes();
+
+        function formatRemainMmSs(ms) {
+          var totalSec = Math.max(0, Math.ceil(ms / 1000));
+          var m = Math.floor(totalSec / 60);
+          var s = totalSec % 60;
+          return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        }
 
         function wKey(w) { return w.id || (w.name + ":" + w.message.slice(0, 20)); }
+
+        function removeWishLocal(targetKey) {
+          allWishes = allWishes.filter(function (item) {
+            return wKey(item) !== targetKey;
+          });
+          writeJson(WISHES_KEY, allWishes.slice(0, 100));
+          delete ownWishesMap[targetKey];
+          writeJson(OWN_WISHES_KEY, ownWishesMap);
+          renderWishes(allWishes, false);
+        }
+
+        function deleteOwnWish(w) {
+          var k = wKey(w);
+          var entry = ownWishesMap[k];
+          if (!entry || entry.expiresAt <= Date.now()) {
+            delete ownWishesMap[k];
+            writeJson(OWN_WISHES_KEY, ownWishesMap);
+            renderWishes(allWishes, false);
+            showToast("Batas waktu 5 menit untuk menghapus telah berakhir");
+            return;
+          }
+          if (window.location.protocol === "file:" || !w.id || String(w.id).indexOf("local-") === 0) {
+            removeWishLocal(k);
+            showToast("Ucapan berhasil dihapus");
+            return;
+          }
+          fetch("/api/wishes/" + encodeURIComponent(w.id), {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Delete-Token": entry.token || "",
+            },
+          })
+            .then(function (r) {
+              if (r.status === 403) {
+                return r.json().then(function (errBody) {
+                  var err = new Error((errBody && errBody.error) || "Batas waktu 5 menit telah berakhir");
+                  err.forbidden = true;
+                  throw err;
+                });
+              }
+              removeWishLocal(k);
+              showToast("Ucapan berhasil dihapus");
+            })
+            .catch(function (err) {
+              if (err && err.forbidden) {
+                delete ownWishesMap[k];
+                writeJson(OWN_WISHES_KEY, ownWishesMap);
+                renderWishes(allWishes, false);
+                showToast(err.message);
+                return;
+              }
+              // Static hosting fallback (e.g. IDCloudHost without Node API)
+              removeWishLocal(k);
+              showToast("Ucapan berhasil dihapus");
+            });
+        }
 
         function buildWish(w, anim) {
           var k = wKey(w);
           var st = likesMap[k] || { liked: false, count: 0 };
+          var ownEntry = ownWishesMap[k];
+          var remainMs = ownEntry && ownEntry.expiresAt ? ownEntry.expiresAt - Date.now() : 0;
+          var canDelete = remainMs > 0;
           var card = document.createElement("div");
           card.className = "rounded-xl bg-noir/75 border border-gold-mid/25 p-4" + (anim && !prefersReducedMotion ? " wish-enter" : "");
 
@@ -2351,7 +2426,22 @@
           body.textContent = w.message;
 
           var foot = document.createElement("div");
-          foot.className = "flex justify-end";
+          foot.className = "flex items-center gap-2 " + (canDelete ? "justify-between" : "justify-end");
+
+          if (canDelete) {
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "wish-delete-btn inline-flex items-center gap-1 min-h-[32px] px-3 rounded-full border font-body text-[10.5px] font-medium active:scale-95 transition-all";
+            delBtn.setAttribute("data-wish-key", k);
+            delBtn.setAttribute("data-expires-at", String(ownEntry.expiresAt));
+            delBtn.innerHTML =
+              '<span class="material-symbols-outlined text-[13px]" aria-hidden="true">delete</span>' +
+              '<span class="wish-del-label">Hapus (' + formatRemainMmSs(remainMs) + ")</span>";
+            delBtn.addEventListener("click", function () {
+              deleteOwnWish(w);
+            });
+            foot.appendChild(delBtn);
+          }
           var lbBtn = document.createElement("button");
           lbBtn.type = "button";
           lbBtn.className = "like-btn inline-flex items-center gap-1 min-h-[32px] px-3 rounded-full border border-gold-mid/30 text-ink-muted font-body text-[11px] active:scale-95 transition-all" + (st.liked ? " is-liked" : "");
@@ -2382,7 +2472,7 @@
 
         function renderWishes(items, animFirst) {
           if (!listEl) return;
-          allWishes = Array.isArray(items) && items.length ? items : SEED.slice();
+          allWishes = Array.isArray(items) ? items : SEED.slice();
           var filtered = allWishes.filter(function (w) {
             return activeFilter === "all" || (w.attendance || "hadir") === activeFilter;
           });
@@ -2454,17 +2544,25 @@
             if (!ok) { showToast("Mohon lengkapi nama dan ucapan"); return; }
 
             if (subBtn) subBtn.disabled = true;
-            var done = function (wish) {
+            var done = function (wish, deleteToken) {
+              if (!wish.createdAt) wish.createdAt = new Date().toISOString();
+              var createdMs = new Date(wish.createdAt).getTime();
+              var expMs = (Number.isFinite(createdMs) ? createdMs : Date.now()) + DELETE_WINDOW_MS;
+              ownWishesMap[wKey(wish)] = {
+                token: deleteToken || "local",
+                expiresAt: expMs,
+              };
+              writeJson(OWN_WISHES_KEY, ownWishesMap);
               var next = [wish].concat(allWishes.filter(function (w) { return w.id !== "seed-1"; }));
               writeJson(WISHES_KEY, next.slice(0, 100));
               activeFilter = "all";
               if (filterWrap) filterWrap.querySelectorAll(".filter-chip").forEach(function (c) { c.classList.toggle("is-active", c.getAttribute("data-filter") === "all"); });
               renderWishes(next, true);
               form.reset();
-              showToast("Terima kasih atas doa restu Anda!");
+              showToast("Terima kasih! Ucapan dapat dihapus dalam 5 menit.");
             };
             if (window.location.protocol === "file:") {
-              done({ id: "local-" + Date.now(), name: nm, message: ms, attendance: att });
+              done({ id: "local-" + Date.now(), name: nm, message: ms, attendance: att, createdAt: new Date().toISOString() }, "local");
               if (subBtn) subBtn.disabled = false;
               return;
             }
@@ -2474,11 +2572,44 @@
               body: JSON.stringify({ name: nm, message: ms, attendance: att }),
             })
               .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-              .then(function (d) { done((d && d.wish) || { id: "local-" + Date.now(), name: nm, message: ms, attendance: att }); })
-              .catch(function () { done({ id: "local-" + Date.now(), name: nm, message: ms, attendance: att }); })
+              .then(function (d) {
+                var wObj = (d && d.wish) || { id: "local-" + Date.now(), name: nm, message: ms, attendance: att, createdAt: new Date().toISOString() };
+                done(wObj, d && d.deleteToken);
+              })
+              .catch(function () {
+                done({ id: "local-" + Date.now(), name: nm, message: ms, attendance: att, createdAt: new Date().toISOString() }, "local");
+              })
               .finally(function () { if (subBtn) subBtn.disabled = false; });
           });
         }
+
+        // Live 1s countdown on active 5-minute delete buttons (auto-hides button when 5 minutes expire)
+        setInterval(function () {
+          if (!listEl) return;
+          var btns = listEl.querySelectorAll(".wish-delete-btn[data-expires-at]");
+          if (!btns.length) return;
+          var now = Date.now();
+          btns.forEach(function (btn) {
+            var exp = Number(btn.getAttribute("data-expires-at")) || 0;
+            var key = btn.getAttribute("data-wish-key") || "";
+            var rem = exp - now;
+            if (rem <= 0) {
+              if (key && ownWishesMap[key]) {
+                delete ownWishesMap[key];
+                writeJson(OWN_WISHES_KEY, ownWishesMap);
+              }
+              var parentFoot = btn.parentNode;
+              if (parentFoot) {
+                parentFoot.removeChild(btn);
+                parentFoot.classList.remove("justify-between");
+                parentFoot.classList.add("justify-end");
+              }
+              return;
+            }
+            var lbl = btn.querySelector(".wish-del-label");
+            if (lbl) lbl.textContent = "Hapus (" + formatRemainMmSs(rem) + ")";
+          });
+        }, 1000);
       })();
     </script>
   </body>
