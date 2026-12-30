@@ -1219,7 +1219,6 @@
         var replayBtn = document.getElementById("replay-intro-btn");
         var skipBtn = document.getElementById("skip-intro-btn");
         var audioBtn = document.getElementById("audio-toggle-btn");
-        var audioTooltip = document.getElementById("audio-tooltip");
         var discIcon = document.getElementById("audio-disc-icon");
         var bgMusicEl = document.getElementById("bg-music-el");
         var bottomNavBar = document.getElementById("bottom-nav-bar");
@@ -1372,7 +1371,6 @@
         var playing = false;
         var userPausedMusic = false;
         var useHtmlAudio = Boolean(bgMusicEl);
-        var tooltipTimer = null;
         var notes = [293.66, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0, 329.63];
         var noteIdx = 0;
 
@@ -2351,6 +2349,31 @@
           return String(w.id || (w.name + ":" + String(w.message || "").slice(0, 20)));
         }
 
+        function logSupabaseError(context, err, httpStatus) {
+          var info = {
+            context: context,
+            status: (err && (err.status || err.httpStatus)) || httpStatus || null,
+            code: (err && err.code) || null,
+            message: (err && err.message) || String(err || "Unknown error"),
+            details: (err && err.details) || null,
+            hint: (err && err.hint) || null,
+          };
+          console.error("[Supabase RSVP Error]", info, err);
+          return info;
+        }
+
+        function friendlySupabaseToast(info, defaultMsg) {
+          var code = String((info && info.code) || "");
+          var msg = String((info && info.message) || "").toLowerCase();
+          if (code === "PGRST205" || code === "42P01" || msg.indexOf("could not find the table") !== -1) {
+            return "Tabel 'wishes' belum dibuat di SQL Editor Supabase.";
+          }
+          if (code === "42501" || info.status === 401 || info.status === 403 || msg.indexOf("row-level security") !== -1) {
+            return "Akses ditolak RLS Supabase. Pastikan policy SELECT & INSERT aktif.";
+          }
+          return defaultMsg;
+        }
+
         async function deleteOwnWish(w) {
           var k = wKey(w);
           var exp = ownDeleteTimers[k] || 0;
@@ -2363,11 +2386,15 @@
           if (!supabaseClient || !w.id) return;
           try {
             var res = await supabaseClient.from("wishes").delete().eq("id", w.id);
-            if (res.error) throw res.error;
+            if (res.error) {
+              res.error.httpStatus = res.status;
+              throw res.error;
+            }
             delete ownDeleteTimers[k];
             showToast("Ucapan berhasil dihapus");
             await loadUcapan();
-          } catch (_err) {
+          } catch (err) {
+            logSupabaseError("deleteOwnWish", err);
             showToast("Gagal menghapus ucapan. Pastikan policy DELETE aktif di Supabase.");
           }
         }
@@ -2533,12 +2560,21 @@
               .from("wishes")
               .select("id, name, attendance, message, created_at")
               .order("created_at", { ascending: false });
-            if (res.error) throw res.error;
+            if (res.error) {
+              res.error.httpStatus = res.status;
+              throw res.error;
+            }
             renderWishes(res.data || [], Boolean(animFirst));
-          } catch (_err) {
+          } catch (err) {
+            var info = logSupabaseError("loadUcapan", err);
             if (cntEl) cntEl.textContent = allWishes.length + " ucapan";
             if (!allWishes.length) {
-              renderEmptyMessage("Gagal memuat daftar ucapan. Silakan coba sesaat lagi.");
+              renderEmptyMessage(
+                friendlySupabaseToast(
+                  info,
+                  "Gagal memuat daftar ucapan. Silakan coba sesaat lagi."
+                )
+              );
             }
           }
         }
@@ -2584,14 +2620,29 @@
             if (subLbl) subLbl.textContent = "Mengirim...";
 
             try {
+              var payload = { name: nm, attendance: att, message: ms };
               var ins = await supabaseClient
                 .from("wishes")
-                .insert([{ name: nm, attendance: att, message: ms }])
+                .insert([payload])
                 .select("id, created_at");
 
-              if (ins.error) throw ins.error;
-
-              if (Array.isArray(ins.data) && ins.data[0] && ins.data[0].id) {
+              if (ins.error) {
+                console.warn(
+                  "[Supabase RSVP] insert().select() gagal, mencoba fallback insert minimal:",
+                  {
+                    status: ins.status,
+                    code: ins.error.code,
+                    message: ins.error.message,
+                  }
+                );
+                var insFallback = await supabaseClient
+                  .from("wishes")
+                  .insert([payload]);
+                if (insFallback.error) {
+                  insFallback.error.httpStatus = insFallback.status;
+                  throw insFallback.error;
+                }
+              } else if (Array.isArray(ins.data) && ins.data[0] && ins.data[0].id) {
                 var row = ins.data[0];
                 var cTs = row.created_at ? new Date(row.created_at).getTime() : Date.now();
                 ownDeleteTimers[String(row.id)] =
@@ -2607,8 +2658,14 @@
               }
               showToast("Terima kasih atas ucapan & doa restu Anda!");
               await loadUcapan(true);
-            } catch (_err) {
-              showToast("Gagal mengirim ucapan. Periksa koneksi atau konfigurasi Supabase.");
+            } catch (err) {
+              var errInfo = logSupabaseError("submitWish", err);
+              showToast(
+                friendlySupabaseToast(
+                  errInfo,
+                  "Gagal mengirim ucapan. Periksa koneksi atau konfigurasi Supabase."
+                )
+              );
             } finally {
               if (subBtn) subBtn.disabled = false;
               if (subLbl) subLbl.textContent = "Kirim Ucapan";
